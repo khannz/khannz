@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure Water Co. — Premium 19L Bottles</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0a0e27 0%, #1a1a3e 40%, #0d1b2a 100%);
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Subtle animated background particles */
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow--1 { width: 600px; height: 600px; background: #1e90ff; top: -200px; left: -100px; }
+    .bg-glow--2 { width: 500px; height: 500px; background: #00bfff; bottom: -150px; right: -100px; }
+    .bg-glow--3 { width: 400px; height: 400px; background: #4fc3f7; top: 40%; left: 50%; }
+
+    header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 60px 20px 20px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #e0f0ff, #ffffff, #90d5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      margin-top: 12px;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Bottles section */
+    .bottles-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: clamp(20px, 5vw, 80px);
+      padding: 40px 20px 60px;
+      min-height: 60vh;
+      flex-wrap: wrap;
+    }
+
+    .bottle-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+    }
+
+    .bottle-wrapper svg {
+      filter: drop-shadow(0 20px 60px rgba(30, 144, 255, 0.3));
+      width: clamp(140px, 18vw, 220px);
+      height: auto;
+    }
+
+    .bottle-label {
+      margin-top: 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .bottle-sublabel {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Reflection surface */
+    .reflection-line {
+      position: relative;
+      z-index: 2;
+      width: 80%;
+      max-width: 900px;
+      margin: 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    }
+
+    /* CTA section */
+    .cta-section {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 60px 20px 80px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 16px 48px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .cta-button:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 40px rgba(30, 144, 255, 0.2);
+    }
+
+    /* Water drops floating in background */
+    .drop {
+      position: fixed;
+      z-index: 1;
+      width: 6px;
+      height: 6px;
+      background: rgba(100, 200, 255, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background glows -->
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+  <div class="bg-glow bg-glow--3"></div>
+
+  <!-- Floating water drops -->
+  <div id="drops"></div>
+
+  <header>
+    <h1>Pure Water Co.</h1>
+    <p>Crystal clear &middot; 19 liters of perfection</p>
+  </header>
+
+  <div class="bottles-stage">
+
+    <!-- Bottle 1 -->
+    <div class="bottle-wrapper" id="bottle1">
+      <svg viewBox="0 0 200 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bottleBody1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1a6fc4" />
+            <stop offset="30%" stop-color="#3eaaef" />
+            <stop offset="50%" stop-color="#6fd4ff" />
+            <stop offset="70%" stop-color="#3eaaef" />
+            <stop offset="100%" stop-color="#1a6fc4" />
+          </linearGradient>
+          <linearGradient id="water1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2196F3" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#0d47a1" stop-opacity="0.9" />
+          </linearGradient>
+          <linearGradient id="cap1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e0e0e0" />
+            <stop offset="100%" stop-color="#9e9e9e" />
+          </linearGradient>
+          <linearGradient id="highlight1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+            <stop offset="40%" stop-color="rgba(255,255,255,0.25)" />
+            <stop offset="60%" stop-color="rgba(255,255,255,0.25)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </linearGradient>
+        </defs>
+        <!-- Cap -->
+        <rect x="75" y="0" width="50" height="28" rx="4" fill="url(#cap1)" />
+        <!-- Neck -->
+        <path d="M80,28 L80,70 Q80,80 70,90 L60,100 Q50,110 50,125 L50,125"
+              fill="none" stroke="url(#bottleBody1)" stroke-width="2" />
+        <path d="M120,28 L120,70 Q120,80 130,90 L140,100 Q150,110 150,125 L150,125"
+              fill="none" stroke="url(#bottleBody1)" stroke-width="2" />
+        <!-- Neck fill -->
+        <path d="M80,28 L80,70 Q80,80 70,90 L60,100 Q50,110 50,125
+                 L150,125 Q150,110 140,100 L130,90 Q120,80 120,70 L120,28 Z"
+              fill="url(#bottleBody1)" opacity="0.7" />
+        <!-- Handle ridge -->
+        <ellipse cx="100" cy="90" rx="22" ry="6" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+        <!-- Main body -->
+        <rect x="42" y="125" width="116" height="320" rx="20" fill="url(#bottleBody1)" />
+        <!-- Water inside -->
+        <rect x="48" y="145" width="104" height="290" rx="16" fill="url(#water1)" />
+        <!-- Highlight streak -->
+        <rect x="62" y="140" width="20" height="280" rx="10" fill="url(#highlight1)" />
+        <!-- Bottom ridge -->
+        <ellipse cx="100" cy="445" rx="58" ry="8" fill="rgba(0,0,0,0.2)" />
+        <!-- Label band -->
+        <rect x="50" y="250" width="100" height="70" rx="4" fill="rgba(255,255,255,0.1)" />
+        <text x="100" y="280" text-anchor="middle" font-family="Inter, sans-serif"
+              font-size="11" font-weight="600" fill="rgba(255,255,255,0.8)">PURE</text>
+        <text x="100" y="298" text-anchor="middle" font-family="Inter, sans-serif"
+              font-size="9" font-weight="300" fill="rgba(255,255,255,0.5)">19 LITERS</text>
+        <!-- Water bubbles -->
+        <circle cx="80" cy="200" r="3" fill="rgba(255,255,255,0.15)" />
+        <circle cx="110" cy="350" r="4" fill="rgba(255,255,255,0.1)" />
+        <circle cx="90" cy="380" r="2.5" fill="rgba(255,255,255,0.12)" />
+        <circle cx="120" cy="180" r="2" fill="rgba(255,255,255,0.1)" />
+      </svg>
+      <span class="bottle-label">Spring</span>
+      <span class="bottle-sublabel">Mountain Source</span>
+    </div>
+
+    <!-- Bottle 2 (center, slightly bigger) -->
+    <div class="bottle-wrapper" id="bottle2" style="transform: scale(1.1);">
+      <svg viewBox="0 0 200 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bottleBody2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0d6dad" />
+            <stop offset="30%" stop-color="#29b6f6" />
+            <stop offset="50%" stop-color="#81d4fa" />
+            <stop offset="70%" stop-color="#29b6f6" />
+            <stop offset="100%" stop-color="#0d6dad" />
+          </linearGradient>
+          <linearGradient id="water2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#039be5" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#01579b" stop-opacity="0.9" />
+          </linearGradient>
+          <linearGradient id="cap2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#bbdefb" />
+            <stop offset="100%" stop-color="#64b5f6" />
+          </linearGradient>
+          <linearGradient id="highlight2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+            <stop offset="40%" stop-color="rgba(255,255,255,0.3)" />
+            <stop offset="60%" stop-color="rgba(255,255,255,0.3)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </linearGradient>
+        </defs>
+        <rect x="75" y="0" width="50" height="28" rx="4" fill="url(#cap2)" />
+        <path d="M80,28 L80,70 Q80,80 70,90 L60,100 Q50,110 50,125
+                 L150,125 Q150,110 140,100 L130,90 Q120,80 120,70 L120,28 Z"
+              fill="url(#bottleBody2)" opacity="0.7" />
+        <ellipse cx="100" cy="90" rx="22" ry="6" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+        <rect x="42" y="125" width="116" height="320" rx="20" fill="url(#bottleBody2)" />
+        <rect x="48" y="145" width="104" height="290" rx="16" fill="url(#water2)" />
+        <rect x="62" y="140" width="20" height="280" rx="10" fill="url(#highlight2)" />
+        <ellipse cx="100" cy="445" rx="58" ry="8" fill="rgba(0,0,0,0.2)" />
+        <rect x="50" y="250" width="100" height="70" rx="4" fill="rgba(255,255,255,0.1)" />
+        <text x="100" y="280" text-anchor="middle" font-family="Inter, sans-serif"
+              font-size="11" font-weight="600" fill="rgba(255,255,255,0.8)">PURE</text>
+        <text x="100" y="298" text-anchor="middle" font-family="Inter, sans-serif"
+              font-size="9" font-weight="300" fill="rgba(255,255,255,0.5)">19 LITERS</text>
+        <circle cx="75" cy="210" r="3.5" fill="rgba(255,255,255,0.13)" />
+        <circle cx="115" cy="340" r="4" fill="rgba(255,255,255,0.1)" />
+        <circle cx="85" cy="400" r="2" fill="rgba(255,255,255,0.15)" />
+        <circle cx="125" cy="190" r="2.5" fill="rgba(255,255,255,0.08)" />
+        <circle cx="95" cy="310" r="3" fill="rgba(255,255,255,0.1)" />
+      </svg>
+      <span class="bottle-label">Glacier</span>
+      <span class="bottle-sublabel">Premium Select</span>
+    </div>
+
+    <!-- Bottle 3 -->
+    <div class="bottle-wrapper" id="bottle3">
+      <svg viewBox="0 0 200 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bottleBody3" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1565c0" />
+            <stop offset="30%" stop-color="#42a5f5" />
+            <stop offset="50%" stop-color="#90caf9" />
+            <stop offset="70%" stop-color="#42a5f5" />
+            <stop offset="100%" stop-color="#1565c0" />
+          </linearGradient>
+          <linearGradient id="water3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1976d2" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#0d47a1" stop-opacity="0.9" />
+          </linearGradient>
+          <linearGradient id="cap3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f5f5f5" />
+            <stop offset="100%" stop-color="#bdbdbd" />
+          </linearGradient>
+          <linearGradient id="highlight3" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+            <stop offset="40%" stop-color="rgba(255,255,255,0.2)" />
+            <stop offset="60%" stop-color="rgba(255,255,255,0.2)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </linearGradient>
+        </defs>
+        <rect x="75" y="0" width="50" height="28" rx="4" fill="url(#cap3)" />
+        <path d="M80,28 L80,70 Q80,80 70,90 L60,100 Q50,110 50,125
+                 L150,125 Q150,110 140,100 L130,90 Q120,80 120,70 L120,28 Z"
+              fill="url(#bottleBody3)" opacity="0.7" />
+        <ellipse cx="100" cy="90" rx="22" ry="6" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+        <rect x="42" y="125" width="116" height="320" rx="20" fill="url(#bottleBody3)" />
+        <rect x="48" y="145" width="104" height="290" rx="16" fill="url(#water3)" />
+        <rect x="62" y="140" width="20" height="280" rx="10" fill="url(#highlight3)" />
+        <ellipse cx="100" cy="445" rx="58" ry="8" fill="rgba(0,0,0,0.2)" />
+        <rect x="50" y="250" width="100" height="70" rx="4" fill="rgba(255,255,255,0.1)" />
+        <text x="100" y="280" text-anchor="middle" font-family="Inter, sans-serif"
+              font-size="11" font-weight="600" fill="rgba(255,255,255,0.8)">PURE</text>
+        <text x="100" y="298" text-anchor="middle" font-family="Inter, sans-serif"
+              font-size="9" font-weight="300" fill="rgba(255,255,255,0.5)">19 LITERS</text>
+        <circle cx="82" cy="195" r="2.5" fill="rgba(255,255,255,0.12)" />
+        <circle cx="108" cy="360" r="3.5" fill="rgba(255,255,255,0.1)" />
+        <circle cx="92" cy="390" r="2" fill="rgba(255,255,255,0.14)" />
+        <circle cx="118" cy="220" r="3" fill="rgba(255,255,255,0.08)" />
+      </svg>
+      <span class="bottle-label">Artesian</span>
+      <span class="bottle-sublabel">Deep Well Reserve</span>
+    </div>
+
+  </div>
+
+  <div class="reflection-line"></div>
+
+  <div class="cta-section">
+    <a href="#" class="cta-button">Order Delivery</a>
+  </div>
+
+  <script>
+    // --- Floating background drops ---
+    const dropsContainer = document.getElementById('drops');
+    for (let i = 0; i < 20; i++) {
+      const drop = document.createElement('div');
+      drop.classList.add('drop');
+      drop.style.left = Math.random() * 100 + 'vw';
+      drop.style.top = Math.random() * 100 + 'vh';
+      drop.style.width = (3 + Math.random() * 5) + 'px';
+      drop.style.height = drop.style.width;
+      dropsContainer.appendChild(drop);
+    }
+
+    anime({
+      targets: '.drop',
+      translateY: function() { return anime.random(-80, 80); },
+      translateX: function() { return anime.random(-40, 40); },
+      opacity: [
+        { value: 0.15, duration: 2000 },
+        { value: 0.4, duration: 2000 },
+        { value: 0.15, duration: 2000 }
+      ],
+      easing: 'easeInOutSine',
+      duration: function() { return anime.random(5000, 8000); },
+      loop: true,
+      direction: 'alternate',
+      delay: function() { return anime.random(0, 3000); }
+    });
+
+    // --- Bottle entrance ---
+    anime({
+      targets: '#bottle1',
+      opacity: [0, 1],
+      translateY: [60, 0],
+      easing: 'easeOutExpo',
+      duration: 1400,
+      delay: 300
+    });
+
+    anime({
+      targets: '#bottle2',
+      opacity: [0, 1],
+      translateY: [60, 0],
+      easing: 'easeOutExpo',
+      duration: 1400,
+      delay: 600
+    });
+
+    anime({
+      targets: '#bottle3',
+      opacity: [0, 1],
+      translateY: [60, 0],
+      easing: 'easeOutExpo',
+      duration: 1400,
+      delay: 900
+    });
+
+    // --- Slow-motion Y-axis spin using CSS rotateY ---
+    // We animate a custom property and apply via JS
+    function slowSpin(selector, duration, delay) {
+      anime({
+        targets: selector + ' svg',
+        rotateY: '360deg',
+        easing: 'linear',
+        duration: duration,
+        loop: true,
+        delay: delay
+      });
+    }
+
+    slowSpin('#bottle1', 12000, 400);
+    slowSpin('#bottle2', 14000, 800);
+    slowSpin('#bottle3', 13000, 1200);
+
+    // --- Gentle floating bob ---
+    anime({
+      targets: '#bottle1',
+      translateY: [0, -12],
+      easing: 'easeInOutSine',
+      duration: 3000,
+      direction: 'alternate',
+      loop: true,
+      delay: 1700
+    });
+
+    anime({
+      targets: '#bottle2',
+      translateY: [0, -10],
+      easing: 'easeInOutSine',
+      duration: 3500,
+      direction: 'alternate',
+      loop: true,
+      delay: 2000
+    });
+
+    anime({
+      targets: '#bottle3',
+      translateY: [0, -14],
+      easing: 'easeInOutSine',
+      duration: 2800,
+      direction: 'alternate',
+      loop: true,
+      delay: 2300
+    });
+
+    // --- Background glow drift ---
+    anime({
+      targets: '.bg-glow',
+      translateX: function() { return anime.random(-50, 50); },
+      translateY: function() { return anime.random(-50, 50); },
+      scale: [1, 1.1],
+      easing: 'easeInOutSine',
+      duration: 8000,
+      direction: 'alternate',
+      loop: true,
+      delay: function(el, i) { return i * 1000; }
+    });
+
+    // --- CTA button subtle pulse ---
+    anime({
+      targets: '.cta-button',
+      boxShadow: [
+        '0 0 0px rgba(30, 144, 255, 0)',
+        '0 0 30px rgba(30, 144, 255, 0.15)',
+        '0 0 0px rgba(30, 144, 255, 0)'
+      ],
+      easing: 'easeInOutSine',
+      duration: 4000,
+      loop: true
+    });
+  </script>
+
+</body>
+</html>
